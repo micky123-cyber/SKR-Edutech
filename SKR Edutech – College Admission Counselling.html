@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKR Edutech – College Admission Counselling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fc;--surface:#fff;--ink:#17214a;--muted:#555d7e;--brand:#1b2a6b;--brand-ink:#fff;--accent:#f2a900;--accent-ink:#17214a;--tint:#e4eafc;--line:#d9def0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1530;--surface:#171f45;--ink:#eef1ff;--muted:#a9b2d9;--brand:#f2a900;--brand-ink:#17214a;--accent:#f2a900;--tint:#1d2756;--line:#2b3668;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1530;--surface:#171f45;--ink:#eef1ff;--muted:#a9b2d9;--brand:#f2a900;--brand-ink:#17214a;--tint:#1d2756;--line:#2b3668;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 1.3rem "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:0;font:700 1rem "Hanken Grotesk",sans-serif;cursor:pointer}
+.btn.alt{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:34em;margin:18px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.paths{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.paths h3{font-size:1.1rem;margin-bottom:12px}
+.paths ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.paths li{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--tint);border-radius:10px;font-weight:500}
+.paths li small{color:var(--muted);font-weight:400}
+section{padding:60px 0}
+section.alt{background:var(--tint)}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;letter-spacing:-.015em;margin-bottom:10px}
+.lead{color:var(--muted);max-width:40em;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:0;max-width:680px}
+.steps li{counter-increment:s;position:relative;padding:0 0 28px 62px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font:800 1.1rem "Bricolage Grotesque",sans-serif}
+.steps li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:1.15rem;margin-bottom:4px}
+.steps p{margin:0;color:var(--muted)}
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:14px}
+label{font-weight:700;font-size:.92rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%}
+.info p{margin:0 0 14px}
+.info b{display:block}
+#msg{margin:0;font-weight:700;min-height:1.4em}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.92rem}
+.direct{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;background:var(--brand);color:var(--brand-ink);border-radius:20px;padding:40px}
+.direct h2{margin-bottom:12px}
+.direct p{margin:0 0 18px;opacity:.9}
+.direct ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.direct li{padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:500}
+.direct li small{display:block;font-weight:400;opacity:.85}
+.colleges{margin-top:36px}
+.colleges h3{font-size:1.3rem;margin-bottom:6px}
+.colleges p{margin:0 0 16px;color:var(--muted)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:700}
+.chips li.more{background:transparent;border-style:dashed;color:var(--muted);font-weight:500}
+@media(max-width:760px){.direct{grid-template-columns:1fr;padding:26px}.hero,.contact{grid-template-columns:1fr}.hero{padding-top:44px}nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top">SKR <span>Edutech</span></a>
+<nav><a href="#services">Services</a><a href="#direct">Direct admission</a><a href="#process">How it works</a><a href="#contact">Contact</a><a class="btn alt" href="#contact">Book free session</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>The right college changes the next ten years.</h1>
+<p>SKR Edutech guides students and parents through every step of college admission: choosing a course, shortlisting colleges, entrance exams and applications.</p>
+<div class="cta"><a class="btn" href="#contact">Book a free counselling session</a><a class="btn ghost" href="#services">See our services</a></div>
+</div>
+<aside class="paths" aria-label="Streams we guide">
+<h3>Streams we guide for</h3>
+<ul>
+<li>Engineering <small>JEE, state CETs</small></li>
+<li>Medical <small>NEET</small></li>
+<li>Management &amp; Commerce <small>CUET, CAT prep path</small></li>
+<li>Law, Design &amp; Arts <small>CLAT, NID, UCEED</small></li>
+<li>Private colleges <small>Direct admission</small></li>
+</ul>
+</aside>
+</div>
+
+<section id="services" class="alt"><div class="wrap">
+<h2>How we help you choose</h2>
+<p class="lead">Every student is different. We start with who you are and work toward where you can get in.</p>
+<div class="grid">
+<div class="card"><h3>Career guidance</h3><p>Interest and aptitude discussion to find the course and career that actually suit you.</p></div>
+<div class="card"><h3>College shortlisting</h3><p>A realistic list of dream, target and safe colleges based on your marks, rank and budget.</p></div>
+<div class="card"><h3>Entrance exam planning</h3><p>Which exams to write, key dates, and a preparation plan that fits your school schedule.</p></div>
+<div class="card"><h3>Application support</h3><p>Forms, documents, deadlines and counselling rounds handled without missed steps.</p></div>
+<div class="card"><h3>Scholarships &amp; loans</h3><p>Finding scholarships and education-loan options so money does not close doors.</p></div>
+<div class="card"><h3>Parent sessions</h3><p>Clear answers for parents on fees, placements, hostels and safety before you decide.</p></div>
+</div>
+</div></section>
+
+<section id="direct"><div class="wrap">
+<div class="direct">
+<div>
+<h2>Direct admission in private colleges</h2>
+<p>Missed a rank cut-off or want a guaranteed path? We help you get direct (management quota) admission in good private colleges, with every fee and rule explained up front.</p>
+<a class="btn alt" href="#contact">Ask about direct admission</a>
+</div>
+<ul>
+<li>Colleges checked before we suggest them<small>Approvals, accreditation and placement record</small></li>
+<li>Clear fee details<small>Tuition, hostel and other charges in writing</small></li>
+<li>Direct admission support<small>Seat availability, forms and documents handled for you</small></li>
+<li>Honest advice<small>We tell you if a college is not worth the fees</small></li>
+</ul>
+</div>
+<div class="colleges">
+<h3>Private colleges and universities we help with</h3>
+<p>Ask us about courses, fees and seat availability at these and other colleges.</p>
+<ul class="chips">
+<li>Noida International University (NIU)</li>
+<li>Amity University</li>
+<li>Bennett University</li>
+<li>Gurukashi University</li>
+<li>Madhav University</li>
+<li>Mewar University</li>
+<li>Asian International University</li>
+<li>SRM University</li>
+<li class="more">and many more</li>
+</ul>
+</div>
+</div></section>
+
+<section id="process"><div class="wrap">
+<h2>Our process</h2>
+<p class="lead">Four steps from confusion to a confirmed seat.</p>
+<ol class="steps">
+<li><h3>Free first session</h3><p>We talk about your marks, interests, family expectations and budget.</p></li>
+<li><h3>Your career roadmap</h3><p>You receive a written plan with courses, exams and colleges to target.</p></li>
+<li><h3>Apply with confidence</h3><p>We help with forms, documents and every deadline along the way.</p></li>
+<li><h3>Admission and beyond</h3><p>Support through counselling rounds, seat confirmation and settling in.</p></li>
+</ol>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap contact">
+<div class="info">
+<h2>Book your free session</h2>
+<p class="lead">Tell us a little about the student. We will call you to fix a time.</p>
+<p><b>Counsellor</b>Mr. Shailendra Kumar Rai</p>
+<p><b>Phone / WhatsApp</b><a href="tel:+918094813882">+91 80948 13882</a></p>
+<p><b>Email</b><a href="mailto:info.skredutech@gmail.com">info.skredutech@gmail.com</a></p>
+<p><b>Office</b>Jalahara, Rajpur, Buxar, Bihar 802128</p>
+<p><b>Hours</b>Mon–Sat, 10 am – 7 pm</p>
+</div>
+<form id="f">
+<label>Student name<input name="name" required autocomplete="name"></label>
+<label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>Class / qualification<select name="cls"><option>Class 10</option><option>Class 11</option><option selected>Class 12</option><option>12th passed</option><option>Graduate</option></select></label>
+<label>Interested stream<select name="stream"><option>Engineering</option><option>Medical</option><option>Management / Commerce</option><option>Law</option><option>Arts / Design</option><option>Not sure yet</option></select></label>
+<label>Admission type<select name="type"><option>Merit / entrance exam</option><option>Direct admission (private college)</option><option>Not sure yet</option></select></label>
+<label>Your question (optional)<textarea name="q" rows="3"></textarea></label>
+<button class="btn alt" type="submit">Send on WhatsApp</button>
+<p id="msg" role="status"></p>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 SKR Edutech, Mr. Shailendra Kumar Rai. Admission guidance only; seats depend on exam results and college rules. College names belong to their respective institutions.</div></footer>
+
+<script>
+var WA="918094813882";
+document.getElementById("f").addEventListener("submit",function(e){
+e.preventDefault();
+var d=new FormData(e.target);
+var t="Hello SKR Edutech, I want a counselling session.\nName: "+d.get("name")+"\nPhone: "+d.get("phone")+"\nClass: "+d.get("cls")+"\nStream: "+d.get("stream")+"\nAdmission type: "+d.get("type")+"\nQuestion: "+(d.get("q")||"-");
+document.getElementById("msg").textContent="Opening WhatsApp with your details…";
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank","noopener");
+});
+</script>
+</body>
+</html>
